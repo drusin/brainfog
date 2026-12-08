@@ -1,0 +1,15 @@
+{
+  "name": "brainfogmeter",
+  "owner": {
+    "name": "brainfogmeter"
+  },
+  "description": "Brainfog: tell Claude Code how receptive you are right now.",
+  "plugins": [
+    {
+      "name": "brainfog",
+      "source": "./",
+      "description": "Traffic-light receptiveness level that shapes the length, depth and pacing of Claude's answers.",
+      "category": "productivity"
+    }
+  ]
+}
