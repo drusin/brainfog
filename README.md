@@ -15,15 +15,15 @@ falls back to green.
 ## Usage
 
 ```
-/brainfog:set red      # also: yellow, green — or rot, gelb, grün, r, y, g
-/brainfog:set          # show the current level
+/brainfog red      # also: yellow, green — or r, y, g
+/brainfog          # pick the level from a list (arrow keys + Enter)
 ```
 
 ## How it works
 
 ```
-/brainfog:set  ──writes──▶  ~/.claude/brainfog.json  ◀──reads──  UserPromptSubmit hook
-                                                                 (injects the level's rules into every prompt)
+/brainfog  ──writes──▶  ~/.claude/brainfog.json  ◀──reads──  UserPromptSubmit hook
+                                                             (injects the level's rules into every prompt)
 ```
 
 Needs `bash` — on Windows, the Git Bash that Claude Code already uses.

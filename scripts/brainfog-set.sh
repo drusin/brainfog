@@ -6,13 +6,14 @@
 
 arg="$(echo "${1:-}" | tr '[:upper:]' '[:lower:]')"
 case "$arg" in
-  g|gruen|grün) arg=green ;;
-  y|gelb) arg=yellow ;;
-  r|rot) arg=red ;;
+  g) arg=green ;;
+  y) arg=yellow ;;
+  r) arg=red ;;
 esac
 
 if [ -z "$arg" ]; then
-  echo "brainfog: current level is $(brainfog_effective_level) (file: $BRAINFOG_FILE)"
+  echo "brainfog: current level is $(brainfog_effective_level)"
+  echo "brainfog: to change it run: bash \"$0\" <green|yellow|red>"
   exit 0
 fi
 
