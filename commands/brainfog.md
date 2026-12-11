@@ -12,8 +12,8 @@ If it shows the current level instead (no argument was given): call AskUserQuest
 header "Brainfog", question "How receptive are you right now?", multiSelect false, and these three options in
 this order (append " (current)" to the label of the current level). Translate the question, labels and descriptions
 into the user's language:
-- label "🟢 Green", description "Detailed, technical, everything at once"
-- label "🟡 Yellow", description "Compact, most important first"
+- label "🟢 Green", description "Regular Claude"
+- label "🟡 Yellow", description "About half as long, most important first"
 - label "🔴 Red", description "Short, simple, step by step"
 
 Then run the change command shown in the output with green, yellow or red for the chosen option, and confirm the

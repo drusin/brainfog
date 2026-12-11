@@ -1,12 +1,22 @@
 #!/usr/bin/env bash
 # UserPromptSubmit hook: injects the user's current receptiveness level and the
 # communication rules for it. Plain stdout of this hook is added to Claude's context.
-# With --normalize (SessionStart hook) it only resets an expired level to green and prints nothing.
+# With --normalize (SessionStart hook) it only resets an expired level to green, and shows a
+# one-time status line tip to the user; it never adds anything to Claude's context.
 
 . "$(dirname "$0")/brainfog-lib.sh"
 
 brainfog_normalize
-[ "${1:-}" = --normalize ] && exit 0
+
+if [ "${1:-}" = --normalize ]; then
+  # One-time tip after install. systemMessage is shown to the user, not added to Claude's context.
+  # The marker lives in the plugin's data folder, which is deleted on uninstall.
+  if [ -n "${CLAUDE_PLUGIN_DATA:-}" ] && [ ! -f "$CLAUDE_PLUGIN_DATA/statusline-tip-shown" ]; then
+    mkdir -p "$CLAUDE_PLUGIN_DATA" && : > "$CLAUDE_PLUGIN_DATA/statusline-tip-shown" \
+      && echo '{"systemMessage": "Brainfog tip: ask Claude to add your current brainfog level to your status line."}'
+  fi
+  exit 0
+fi
 
 level="$(brainfog_effective_level)"
 
