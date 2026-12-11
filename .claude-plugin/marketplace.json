@@ -1,7 +1,7 @@
 {
-  "name": "brainfogmeter",
+  "name": "brainfog",
   "owner": {
-    "name": "brainfogmeter"
+    "name": "brainfog"
   },
   "description": "Brainfog: tell Claude Code how receptive you are right now.",
   "plugins": [
