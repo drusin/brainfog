@@ -1,8 +1,12 @@
 #!/usr/bin/env bash
 # UserPromptSubmit hook: injects the user's current receptiveness level and the
 # communication rules for it. Plain stdout of this hook is added to Claude's context.
+# With --normalize (SessionStart hook) it only resets an expired level to green and prints nothing.
 
 . "$(dirname "$0")/brainfog-lib.sh"
+
+brainfog_normalize
+[ "${1:-}" = --normalize ] && exit 0
 
 level="$(brainfog_effective_level)"
 

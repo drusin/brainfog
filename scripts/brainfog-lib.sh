@@ -43,3 +43,15 @@ brainfog_next_boundary() {
   [ "$now" -lt "$boundary" ] || boundary=$(( boundary + 86400 ))
   echo "$boundary"
 }
+
+# If the file holds a level that is no longer in effect (expired, unknown or without a valid
+# expiry), rewrite it to green so "level" always tells readers like a status line the truth.
+# Silent; does nothing when the file is missing or already correct.
+brainfog_normalize() {
+  [ -f "$BRAINFOG_FILE" ] || return 0
+  local stored
+  stored="$(brainfog_get level)"
+  [ "$stored" = green ] && return 0
+  [ "$(brainfog_effective_level)" = green ] || return 0
+  bash "$(dirname "${BASH_SOURCE[0]}")/brainfog-set.sh" green >/dev/null 2>&1
+}

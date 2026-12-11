@@ -26,6 +26,10 @@ falls back to green.
                                                              (injects the level's rules into every prompt; nothing at green)
 ```
 
+Nothing runs at the day boundary itself. Instead, when a session starts and on every prompt, the hook
+rewrites an expired level to `green`, so `level` in the file is the level in effect. A session left open
+overnight shows the old level until its next prompt.
+
 Needs `bash` — on Windows, the Git Bash that Claude Code already uses.
 
 ## Install
@@ -57,11 +61,11 @@ Keep top-level keys on their own line with two-space indent; the bash scripts re
 
 ### Status line
 
-Not part of the plugin, but easy: source the helper and print the level.
+Not part of the plugin, but easy: the plugin keeps `level` current, so just read it.
 
 ```bash
-. /path/to/brainfog/scripts/brainfog-lib.sh
-case "$(brainfog_effective_level)" in green) echo -n "🟢" ;; yellow) echo -n "🟡" ;; red) echo -n "🔴" ;; esac
+case "$(jq -r '.level // "green"' ~/.claude/brainfog.json 2>/dev/null)" in
+  yellow) echo -n "🟡" ;; red) echo -n "🔴" ;; *) echo -n "🟢" ;; esac
 ```
 
 ## Why no tray app?
