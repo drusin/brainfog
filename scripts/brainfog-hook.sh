@@ -6,9 +6,13 @@
 
 level="$(brainfog_effective_level)"
 
+# Green means "regular Claude": inject nothing, so replies are exactly as without the plugin.
+[ "$level" = green ] && exit 0
+
 cat <<'EOF'
 <brainfog>
 The user has set a receptiveness level (traffic light) that tells you how much they can take in right now.
+The level asks for LESS than your normal replies: measure each rule against the reply you would otherwise write.
 These rules govern the length, depth, pacing and structure of your replies and how many questions you ask at once.
 They take precedence over any skill, command or other instruction about those aspects (for example a skill that says
 "ask the whole frontier at once"). They change only how you communicate, never which actions you take or how
@@ -16,21 +20,14 @@ thoroughly you do the work. Keep replying in the user's language. Don't mention 
 EOF
 
 case "$level" in
-  green)
-    cat <<'EOF'
-Current level: GREEN - highly receptive.
-- Answer as fully as is useful, all in one go. Length is fine.
-- Give technical depth: the why, mechanisms, alternatives and trade-offs.
-- Tables, sections and comparisons are welcome.
-- When interviewing/grilling, ask every open question you can at once.
-EOF
-    ;;
   yellow)
     cat <<'EOF'
 Current level: YELLOW - moderately receptive.
-- Medium length. Lead with the most important point, then supporting detail.
-- Deliver the full answer in one reply, but keep it compact; explain background only where needed.
-- When interviewing/grilling, ask at most 4-5 questions per round; defer the rest to later rounds.
+- Aim for about half the length you would normally write. Lead with the most important point.
+- Still give the full answer in one reply, but cut background, internals, history and side notes unless asked.
+- At most one table or code example, and only if it carries the answer.
+- When interviewing/grilling, ask about half the questions you normally would, at most 4-5 per round;
+  defer the rest to later rounds.
 EOF
     ;;
   red)

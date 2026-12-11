@@ -4,8 +4,8 @@ Tell Claude Code how receptive you are right now — with a traffic light.
 
 | Level | Claude's replies |
 |---|---|
-| 🟢 **Green** (default) | Full length, technical depth, the why and the alternatives, all at once. Grilling asks every open question per round. |
-| 🟡 **Yellow** | Medium length, most important point first, still one complete reply. Grilling asks at most 4–5 questions per round. |
+| 🟢 **Green** (default) | Regular Claude. The plugin adds nothing. |
+| 🟡 **Yellow** | About half as long as usual, most important point first, still one complete reply. Grilling asks about half the usual questions (at most 4–5 per round). |
 | 🔴 **Red** | ~5 sentences, plain words, one part at a time (explains A, asks before moving to B), one clear next step. Grilling asks 2–3 questions per round. |
 
 The level only changes how Claude *communicates*, not what it does. The rules override skill instructions
@@ -23,7 +23,7 @@ falls back to green.
 
 ```
 /brainfog  ──writes──▶  ~/.claude/brainfog.json  ◀──reads──  UserPromptSubmit hook
-                                                             (injects the level's rules into every prompt)
+                                                             (injects the level's rules into every prompt; nothing at green)
 ```
 
 Needs `bash` — on Windows, the Git Bash that Claude Code already uses.
@@ -32,7 +32,7 @@ Needs `bash` — on Windows, the Git Bash that Claude Code already uses.
 
 ```
 /plugin marketplace add <path-or-git-url-of-this-repo>
-/plugin install brainfog@brainfogmeter
+/plugin install brainfog@brainfog
 ```
 
 Takes effect in the next session.
@@ -60,7 +60,7 @@ Keep top-level keys on their own line with two-space indent; the bash scripts re
 Not part of the plugin, but easy: source the helper and print the level.
 
 ```bash
-. /path/to/brainfogmeter/scripts/brainfog-lib.sh
+. /path/to/brainfog/scripts/brainfog-lib.sh
 case "$(brainfog_effective_level)" in green) echo -n "🟢" ;; yellow) echo -n "🟡" ;; red) echo -n "🔴" ;; esac
 ```
 

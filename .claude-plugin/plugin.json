@@ -1,7 +1,7 @@
 {
   "name": "brainfog",
-  "version": "0.2.1",
-  "description": "Traffic-light receptiveness level (green/yellow/red) that Claude Code respects in every answer: long and technical when you're sharp, short and spoon-fed when you're foggy.",
+  "version": "0.3.0",
+  "description": "Traffic-light receptiveness level (green/yellow/red) that Claude Code respects in every answer: regular Claude when you're sharp, shorter and spoon-fed when you're foggy.",
   "license": "MIT",
   "keywords": ["accessibility", "focus", "communication", "adhd", "fatigue"]
 }
